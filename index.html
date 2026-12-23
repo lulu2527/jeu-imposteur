@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Jeu de l'Imposteur : générateur de mots</title>
+<meta name="description" content="Tire un mot secret au hasard parmi 200 mots pour Le Jeu de l'Imposteur.">
+<meta name="theme-color" content="#0f564f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e3c48f'/%3E%3Cpath fill='%23472410' fill-rule='evenodd' d='M6 22c9-5 18-3 26 1 8-4 17-6 26-1 1 14-5 24-15 24-6 0-8-6-11-6s-5 6-11 6C11 46 5 36 6 22zm8 8c3 6 9 7 14 3-3-5-9-6-14-3zm36 0c-5-3-11-2-14 3 5 4 11 3 14-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Le Jeu de l'Imposteur</h1>
+    <p>Le meneur tire un mot, puis montre l'écran aux joueurs qui ont les yeux ouverts.</p>
+  </header>
+
+  <section class="table" aria-label="Mot secret">
+    <button class="plaquette" id="plaquette" type="button" aria-pressed="false" disabled>
+      <span class="tourne">
+        <span class="face dos">
+          <svg viewBox="0 0 64 44" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 8c11-6 21-4 30 1C41 4 51 2 62 8c1 19-6 31-18 31-7 0-9-8-12-8s-5 8-12 8C8 39 1 27 2 8zm9 10c4 8 12 9 18 4-4-7-11-8-18-4zm42 0c-7-4-14-3-18 4 6 5 14 4 18-4z"/></svg>
+          <span id="consigne">Aucun mot tiré</span>
+        </span>
+        <span class="face mot">
+          <span id="mot"></span>
+          <span id="categorie"></span>
+        </span>
+      </span>
+    </button>
+    <button class="tirer" id="tirer" type="button">Tirer un mot</button>
+    <p id="etat" role="status"></p>
+  </section>
+
+  <section class="reglages">
+    <fieldset>
+      <legend>Catégories en jeu</legend>
+      <div id="categories"></div>
+      <button class="lien" id="toutes" type="button">Tout cocher</button>
+    </fieldset>
+    <details>
+      <summary>Mots déjà tirés</summary>
+      <p id="tires"></p>
+      <button class="lien" id="remettre" type="button">Remettre tous les mots en jeu</button>
+    </details>
+  </section>
+</main>
+<script src="mots.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
